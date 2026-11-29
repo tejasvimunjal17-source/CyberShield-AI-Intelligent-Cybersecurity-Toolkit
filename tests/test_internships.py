@@ -498,13 +498,13 @@ class IntegrationTests(unittest.TestCase):
     def test_registry_entry_order_and_single_learn_group(self):
         m = reg.get_module("internships")
         self.assertEqual((m.key, m.title, m.icon, m.group, m.status), ("internships", "Internships", "💼", "Learn", "implemented"))
-        self.assertEqual(len(reg.implemented_keys()), 12)
+        self.assertEqual(len(reg.implemented_keys()), 13)
         groups = nav_state.nav_groups()
         names = [g for g, _ in groups]
         self.assertEqual(names.count("Learn"), 1)
         self.assertEqual(names, ["Platform", "Analysis", "QR Tools", "Protect", "Learn", "System"])
-        self.assertEqual([x.key for x in dict(groups)["Learn"]], ["learning_center", "courses", "roadmap", "internships"])
-        self.assertEqual([x.title for x in dict(groups)["Learn"]], ["Security Learning Center", "Courses", "Roadmap", "Internships"])
+        self.assertEqual([x.key for x in dict(groups)["Learn"]], ["learning_center", "courses", "roadmap", "internships", "websites"])
+        self.assertEqual([x.title for x in dict(groups)["Learn"]], ["Security Learning Center", "Courses", "Roadmap", "Internships", "Websites"])
         self.assertEqual(nav_state.NAV_GROUP_ORDER, ("Platform", "Analysis", "QR Tools", "Protect", "Learn", "System"))
 
     def test_router_wiring_and_sync_assertion_are_intact(self):
@@ -620,19 +620,19 @@ class KnowledgeTests(unittest.TestCase):
 
     def test_documentation_counts_and_navigation_are_consistent(self):
         km = _read("knowledge.md")
-        self.assertIn("lists all twelve pages", km)
-        self.assertIn("Learn (Security Learning Center, Courses, Roadmap, Internships)", km)
+        self.assertIn("lists all thirteen pages", km)
+        self.assertIn("Learn (Security Learning Center, Courses, Roadmap, Internships, Websites)", km)
         self.assertNotIn("lists all eleven pages", km)
         nav = next(s for s in load_sections() if s.title == "Navigation sidebar and shield button")
         self.assertIn("Internships", nav.body)
         readme = _read("README.md")
-        self.assertIn("all twelve pages", readme)
+        self.assertIn("all thirteen pages", readme)
         self.assertNotIn("all eleven pages", readme)
         self.assertIn("| Internships |", readme)
         self.assertIn("November 26, 2026", readme)
         arch = _read("docs/architecture.md")
         self.assertIn("## Internships", arch)
-        self.assertIn("Security Learning Center, Courses, Roadmap, Internships, Settings & API Configuration", arch)
+        self.assertIn("Security Learning Center, Courses, Roadmap, Internships, Websites, Settings & API Configuration", arch)
         self.assertIn("Platform, Analysis, QR Tools, Protect, Learn, System", arch)
 
 
