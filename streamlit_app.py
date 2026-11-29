@@ -17,7 +17,7 @@ from components.sidebar import current_page, render_sidebar
 from components.theme import inject_chrome_css, inject_css
 from config import APP_NAME, SHOW_DEFAULT_SIDEBAR, get_app_env
 from views import (about, courses, cyber_hygiene, dashboard, file_analyzer, internships, learning_center,
-                   qr_analyzer, qr_generator, roadmap, settings, url_scanner)
+                   qr_analyzer, qr_generator, roadmap, settings, url_scanner, websites)
 
 logger = get_logger(__name__)
 
@@ -35,6 +35,7 @@ PAGES = {
     "courses": courses.render,
     "roadmap": roadmap.render,
     "internships": internships.render,
+    "websites": websites.render,
     "settings": settings.render,
     "about": about.render,
 }
