@@ -49,6 +49,8 @@ MODULES: tuple[Module, ...] = (
            "Where to look for cybersecurity internships, with honest verification labels, filters and safety advice."),
     Module("websites", "Websites", "🌐", "Learn", "implemented",
            "A curated directory of cybersecurity websites, with access and verification labels and safety guidance."),
+    Module("explore", "Explore", "🔍", "Discover", "implemented",
+           "Three other projects by the CyberShield AI author, each opening in a new browser tab."),
     Module("about", "About CyberShield AI", "ℹ️", "System", "implemented",
            "Purpose, privacy, data sharing, and limitations."),
     # ---- planned: no page module exists yet ----
