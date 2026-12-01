@@ -26,7 +26,7 @@ DEFAULT_SIDEBAR_OPEN = False
 # Order of groups in the drawer. Items inside a group keep registry order.
 # Result: Dashboard, URL Scanner, File Hash, QR Generator, QR Analyzer,
 # Learning Center, Settings, About.
-NAV_GROUP_ORDER = ("Platform", "Analysis", "QR Tools", "Learn", "System")
+NAV_GROUP_ORDER = ("Platform", "Analysis", "QR Tools", "Learn", "Discover", "System")
 
 
 def is_sidebar_open(state: MutableMapping) -> bool:
