@@ -16,7 +16,7 @@ from components.shield_nav import render_shield_nav
 from components.sidebar import current_page, render_sidebar
 from components.theme import inject_chrome_css, inject_css
 from config import APP_NAME, SHOW_DEFAULT_SIDEBAR, get_app_env
-from views import (about, courses, cyber_hygiene, dashboard, explore, file_analyzer, internships, learning_center,
+from views import (about, companion, courses, cyber_hygiene, dashboard, explore, file_analyzer, internships, learning_center,
                    qr_analyzer, qr_generator, roadmap, settings, url_scanner, websites)
 
 logger = get_logger(__name__)
@@ -26,6 +26,7 @@ st.set_page_config(page_title=f"{APP_NAME}", page_icon="🛡️", layout="wide",
 
 PAGES = {
     "dashboard": dashboard.render,
+    "companion": companion.render,
     "url_scanner": url_scanner.render,
     "file_analyzer": file_analyzer.render,
     "qr_generator": qr_generator.render,
