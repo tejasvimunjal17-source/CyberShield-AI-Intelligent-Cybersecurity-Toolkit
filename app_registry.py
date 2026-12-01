@@ -24,6 +24,9 @@ class Module:
 MODULES: tuple[Module, ...] = (
     Module("dashboard", "Overview Dashboard", "🛡️", "Platform", "implemented",
            "Service status, module list, and quick start."),
+    Module("companion", "CyberShield Companion", "💬", "Companion", "implemented",
+           "A full-page AI learning companion for cybersecurity questions in English, Hindi or Hinglish.",
+           ("openrouter",)),
     Module("url_scanner", "URL Security Scanner", "🔗", "Analysis", "implemented",
            "Offline URL heuristics, optional VirusTotal lookup, optional AI explanation.",
            ("virustotal", "openrouter")),
