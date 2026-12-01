@@ -614,15 +614,15 @@ class IntegrationTests(unittest.TestCase):
     def test_registry_entry_order_and_single_learn_group(self):
         m = reg.get_module("websites")
         self.assertEqual((m.key, m.title, m.icon, m.group, m.status), ("websites", "Websites", "🌐", "Learn", "implemented"))
-        self.assertEqual(len(reg.implemented_keys()), 14)
+        self.assertEqual(len(reg.implemented_keys()), 15)
         groups = nav_state.nav_groups()
         names = [g for g, _ in groups]
         self.assertEqual(names.count("Learn"), 1)
-        self.assertEqual(names, ["Platform", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"])
+        self.assertEqual(names, ["Platform", "Companion", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"])
         self.assertEqual([x.key for x in dict(groups)["Learn"]], ["learning_center", "courses", "roadmap", "internships", "websites"])
         self.assertEqual([x.title for x in dict(groups)["Learn"]],
                          ["Security Learning Center", "Courses", "Roadmap", "Internships", "Websites"])
-        self.assertEqual(nav_state.NAV_GROUP_ORDER, ("Platform", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"))
+        self.assertEqual(nav_state.NAV_GROUP_ORDER, ("Platform", "Companion", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"))
 
     def test_router_wiring_and_sync_assertion_are_intact(self):
         src = _read("streamlit_app.py")
@@ -699,8 +699,8 @@ class ShieldFlowTests(unittest.TestCase):
         self.assertIn("Open Websites", self.fake.button_labels.values())
         self.assertIn("dash_open_websites", self.fake.button_keys)
 
-    def test_every_page_renders_and_the_count_is_14(self):
-        self.assertEqual(len(reg.implemented_keys()), 14)
+    def test_every_page_renders_and_the_count_is_15(self):
+        self.assertEqual(len(reg.implemented_keys()), 15)
         for key in reg.implemented_keys():
             fake = FakeStreamlit()
             fake.st.tabs.side_effect = lambda labels: [mock.MagicMock() for _ in labels]
@@ -745,13 +745,13 @@ class KnowledgeTests(unittest.TestCase):
 
     def test_documentation_counts_and_navigation_are_consistent(self):
         km = _read("knowledge.md")
-        self.assertIn("lists all fourteen pages", km)
+        self.assertIn("lists all fifteen pages", km)
         self.assertIn("Learn (Security Learning Center, Courses, Roadmap, Internships, Websites)", km)
         self.assertNotIn("lists all twelve pages", km)
         nav = next(s for s in load_sections() if s.title == "Navigation sidebar and shield button")
         self.assertIn("Websites", nav.body)
         readme = _read("README.md")
-        self.assertIn("all fourteen pages", readme)
+        self.assertIn("all fifteen pages", readme)
         self.assertNotIn("all twelve pages", readme)
         self.assertIn("| Websites |", readme)
         self.assertIn("November 28, 2026", readme)

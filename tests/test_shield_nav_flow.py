@@ -90,7 +90,7 @@ class ShieldNavFlowTests(unittest.TestCase):
             module = reg.get_module(key)
             self.assertIn(module.title, self.fake.button_labels[k])
             self.assertIn(module.icon, self.fake.button_labels[k])
-        self.assertEqual(len([k for k in self.fake.button_keys if k and k.startswith("cs_navitem_")]), 14)
+        self.assertEqual(len([k for k in self.fake.button_keys if k and k.startswith("cs_navitem_")]), 15)
         for m in reg.planned():
             self.assertNotIn(m.title, " ".join(self.fake.button_labels.values()))
 

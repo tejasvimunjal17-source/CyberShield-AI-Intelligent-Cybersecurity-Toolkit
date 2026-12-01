@@ -5,7 +5,7 @@ from components import nav_state
 from components import shield_nav_css as css
 
 THIRTEEN_TITLES_IN_ORDER = [
-    "Overview Dashboard", "URL Security Scanner", "File Hash Analyzer", "QR Code Generator",
+    "Overview Dashboard", "CyberShield Companion", "URL Security Scanner", "File Hash Analyzer", "QR Code Generator",
     "QR Code Security Analyzer", "Cyber Hygiene", "Security Learning Center", "Courses",
     "Roadmap", "Internships", "Websites", "Explore", "Settings & API Configuration", "About CyberShield AI",
 ]
@@ -79,7 +79,7 @@ class NavModelTests(unittest.TestCase):
         self.assertFalse({m.key for m in reg.planned()} & set(keys))
 
     def test_group_order(self):
-        self.assertEqual([g for g, _ in nav_state.nav_groups()], ["Platform", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"])
+        self.assertEqual([g for g, _ in nav_state.nav_groups()], ["Platform", "Companion", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"])
 
 
 class ShieldCssTests(unittest.TestCase):

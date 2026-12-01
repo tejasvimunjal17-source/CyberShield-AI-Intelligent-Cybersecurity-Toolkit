@@ -105,7 +105,7 @@ class RegistryAndNavigationTests(unittest.TestCase):
 
     def test_existing_group_order_is_unchanged_apart_from_discover(self):
         groups = [g for g, _ in nav_state.nav_groups()]
-        self.assertEqual([g for g in groups if g != "Discover"][:4], ["Platform", "Analysis", "QR Tools", "Learn"])
+        self.assertEqual([g for g in groups if g not in ("Discover", "Companion")][:4], ["Platform", "Analysis", "QR Tools", "Learn"])
         learn = [m.key for m in dict(nav_state.nav_groups())["Learn"]]
         self.assertEqual(learn, ["learning_center", "courses", "roadmap", "internships", "websites"])
 
@@ -191,7 +191,7 @@ class DocumentationTests(unittest.TestCase):
     def test_knowledge_and_readme_describe_explore(self):
         km = (ROOT / "knowledge.md").read_text(encoding="utf-8")
         self.assertRegex(km, r"## Explore: other projects\n[^\n]*\nPage: explore")
-        self.assertIn("all fourteen pages", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("all fifteen pages", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn("## Explore", (ROOT / "docs" / "architecture.md").read_text(encoding="utf-8"))
 
     def test_assets_are_not_ignored_by_git(self):

@@ -283,7 +283,7 @@ class IntegrationTests(unittest.TestCase):
 
     def test_protect_group_sits_between_qr_tools_and_learn(self):
         groups = nav_state.nav_groups()
-        self.assertEqual([g for g, _ in groups], ["Platform", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"])
+        self.assertEqual([g for g, _ in groups], ["Platform", "Companion", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"])
         protect = dict(groups)["Protect"]
         self.assertEqual([m.key for m in protect], ["cyber_hygiene"])
 
@@ -385,12 +385,12 @@ class KnowledgeTests(unittest.TestCase):
         self.assertIn("Cyber Hygiene", nav.body)
         text = _read("knowledge.md")
         self.assertIn("Protect (Cyber Hygiene)", text)
-        self.assertIn("lists all fourteen pages", text)
+        self.assertIn("lists all fifteen pages", text)
 
     def test_readme_mentions_the_page(self):
         readme = _read("README.md")
         self.assertIn("Cyber Hygiene", readme)
-        self.assertIn("all fourteen pages", readme)
+        self.assertIn("all fifteen pages", readme)
 
 
 if __name__ == "__main__":

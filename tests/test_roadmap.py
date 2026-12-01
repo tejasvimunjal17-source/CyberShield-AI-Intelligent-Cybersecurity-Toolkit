@@ -339,13 +339,13 @@ class IntegrationTests(unittest.TestCase):
         m = reg.get_module("roadmap")
         self.assertEqual((m.key, m.title, m.icon, m.group, m.status), ("roadmap", "Roadmap", "🗺️", "Learn", "implemented"))
         self.assertIn("roadmap", reg.implemented_keys())
-        self.assertEqual(len(reg.implemented_keys()), 14)
+        self.assertEqual(len(reg.implemented_keys()), 15)
         groups = nav_state.nav_groups()
         names = [g for g, _ in groups]
         self.assertEqual(names.count("Learn"), 1)
-        self.assertEqual(names, ["Platform", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"])
+        self.assertEqual(names, ["Platform", "Companion", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"])
         self.assertEqual([x.key for x in dict(groups)["Learn"]], ["learning_center", "courses", "roadmap", "internships", "websites"])
-        self.assertEqual(nav_state.NAV_GROUP_ORDER, ("Platform", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"))
+        self.assertEqual(nav_state.NAV_GROUP_ORDER, ("Platform", "Companion", "Analysis", "QR Tools", "Protect", "Learn", "Discover", "System"))
 
     def test_router_wiring_and_sync_assertion_are_intact(self):
         src = _read("streamlit_app.py")
@@ -464,13 +464,13 @@ class KnowledgeTests(unittest.TestCase):
 
     def test_documentation_counts_and_navigation_are_consistent(self):
         km = _read("knowledge.md")
-        self.assertIn("lists all fourteen pages", km)
+        self.assertIn("lists all fifteen pages", km)
         self.assertIn("Learn (Security Learning Center, Courses, Roadmap, Internships, Websites)", km)
         self.assertNotIn("lists all ten pages", km)
         nav = next(s for s in load_sections() if s.title == "Navigation sidebar and shield button")
         self.assertIn("Roadmap", nav.body)
         readme = _read("README.md")
-        self.assertIn("all fourteen pages", readme)
+        self.assertIn("all fifteen pages", readme)
         self.assertNotIn("all ten pages", readme)
         self.assertIn("| Roadmap |", readme)
         arch = _read("docs/architecture.md")
