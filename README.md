@@ -23,6 +23,8 @@ Live At : https://cybershield-ai-intelligent-cybersecurity-toolkit.streamlit.app
 
 A visitor first lands on a landing page (hero, features, how it works, about, footer). **Get Started** enters the app on the Overview Dashboard, where a 🛡️ shield button (top-left, with a subtle ripple animation that switches off for users who prefer reduced motion) opens the navigation sidebar and CyberGuide AI is available. The landing page itself shows neither. The sidebar lists all fifteen pages, highlights the current one, and closes when you choose a page; it starts closed. State is per browser session, so a refresh returns to the landing page.
 
+![Image Alt](https://github.com/tejasvimunjal17-source/CyberShield-AI-Intelligent-Cybersecurity-Toolkit/blob/main/assets/file_000000009e808208bcefc4549b894362.png)
+
 | Module | What it does | Needs an API key? |
 |---|---|---|
 | Overview Dashboard | Service status, tool list | No |
