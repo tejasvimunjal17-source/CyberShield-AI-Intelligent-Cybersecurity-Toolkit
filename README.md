@@ -1,3 +1,5 @@
+<img src="assets/cybershield_icon.png" alt="CyberShield AI logo" width="84" height="84">
+
 # 🛡️ CyberShield AI
 
 **Intelligent Security. Clear Insights. Safer Digital Experiences.**
