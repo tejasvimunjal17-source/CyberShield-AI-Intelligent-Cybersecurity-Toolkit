@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CyberShield streak storage bridge</title>
+<!--
+  Cyber Learning Streak: browser storage bridge (a Streamlit custom component; no build step, no dependencies).
+
+  WHAT IT DOES
+    * Reads ONE localStorage key ("cybershield_streak_v1") that holds only a list of YYYY-MM-DD dates (the days the
+      visitor was active) and reports it to the app together with the browser's IANA timezone name.
+    * When the app passes `write` (a list of dates), merges those dates into storage. It never removes dates.
+  WHAT IT DOES NOT DO
+    * No network requests, no cookies, no other storage keys (one temporary probe key is written and removed to detect
+      disabled storage), no reading of the page, no eval. Nothing leaves the browser except the postMessage reply to the
+      Streamlit page that embeds it, which is the app's own server connection.
+  Data is per browser and device. Clearing site data, private browsing or disabled storage removes or blocks it.
+-->
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}</style>
+</head>
+<body>
+<script>
+(function () {
+  "use strict";
+  var KEY = "cybershield_streak_v1";
+  var PROBE = "cybershield_streak_probe";
+  var VERSION = 1;
+  var MAX_DAYS = 400;
+  var ISO = /^\d{4}-\d{2}-\d{2}$/;
+  var lastSent = null;
+
+  function send(type, data) {
+    var msg = { isStreamlitMessage: true, type: type };
+    for (var k in data) { if (Object.prototype.hasOwnProperty.call(data, k)) { msg[k] = data[k]; } }
+    window.parent.postMessage(msg, "*");
+  }
+
+  function validDay(s) {
+    if (typeof s !== "string" || !ISO.test(s)) { return false; }
+    var p = s.split("-"), y = +p[0], m = +p[1], d = +p[2];
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
+  function clean(list) {
+    var seen = {}, out = [];
+    if (!Array.isArray(list)) { return out; }
+    for (var i = 0; i < list.length; i++) {
+      if (validDay(list[i]) && !seen[list[i]]) { seen[list[i]] = true; out.push(list[i]); }
+    }
+    out.sort();
+    return out.slice(-MAX_DAYS);
+  }
+
+  function union(a, b) { return clean((a || []).concat(b || [])); }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+  function detectTz() {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (typeof tz === "string" && tz.length <= 64 && /^[A-Za-z][A-Za-z0-9_+\-]*(\/[A-Za-z0-9_+\-]+){0,2}$/.test(tz)) { return tz; }
+    } catch (e) { /* unsupported */ }
+    return null;
+  }
+
+  // Returns {ok, days}. ok=false when localStorage is blocked, disabled or full.
+  function readStore() {
+    var ls;
+    try {
+      ls = window.localStorage;
+      ls.setItem(PROBE, "1");
+      ls.removeItem(PROBE);
+    } catch (e) { return { ok: false, days: [] }; }
+    var days = [];
+    try {
+      var raw = ls.getItem(KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && obj.v === VERSION) { days = clean(obj.days); }
+      }
+    } catch (e) { days = []; }          // corrupted value: treated as empty, replaced on the next write
+    return { ok: true, days: days };
+  }
+
+  function writeStore(days) {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({ v: VERSION, days: clean(days) }));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function onRender(args) {
+    args = args || {};
+    var store = readStore();
+    var storage = store.ok ? "available" : "unavailable";
+    var days = store.days;
+    var wrote = null;
+
+    if (Array.isArray(args.write) && args.write.length) {
+      var wanted = clean(args.write);
+      if (store.ok) {
+        var merged = union(store.days, wanted);
+        if (writeStore(merged)) { days = merged; wrote = wanted; }
+        else { storage = "error"; }
+      } else {
+        storage = "unavailable";
+      }
+    }
+
+    var report = { v: VERSION, days: days, tz: detectTz(), storage: storage };
+    var fingerprint = JSON.stringify(report);
+    if (fingerprint === lastSent) { return; }
+    // After a successful write that left storage exactly as the app expects, do not echo (an echo would only trigger a rerun).
+    if (wrote && same(days, wrote) && lastSent !== null && JSON.parse(lastSent).tz === report.tz) {
+      lastSent = fingerprint;
+      return;
+    }
+    lastSent = fingerprint;
+    send("streamlit:setComponentValue", { value: report, dataType: "json" });
+  }
+
+  window.addEventListener("message", function (event) {
+    if (event.source !== window.parent) { return; }
+    var data = event.data;
+    if (data && data.type === "streamlit:render") { onRender(data.args); }
+  });
+
+  send("streamlit:componentReady", { apiVersion: 1 });
+  send("streamlit:setFrameHeight", { height: 0 });
+})();
+</script>
+</body>
+</html>
