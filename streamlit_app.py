@@ -14,6 +14,7 @@ from components.cyberguide_chat import render_cyberguide
 from components.landing import render_landing
 from components.shield_nav import render_shield_nav
 from components.sidebar import current_page, render_sidebar
+from components.streak_ui import render_streak
 from components.theme import inject_chrome_css, inject_css
 from config import APP_NAME, SHOW_DEFAULT_SIDEBAR, get_app_env
 from views import (about, companion, courses, cyber_hygiene, dashboard, explore, file_analyzer, internships, learning_center,
@@ -65,6 +66,10 @@ def main() -> None:
         st.error("Something went wrong on this page. Reload and try again.")
         if get_app_env() != "production":
             st.caption(f"Developer detail: {type(exc).__name__}: {exc}")
+    try:
+        render_streak()          # top-right Cyber Learning Streak; never lets a streak problem break the app
+    except Exception:  # noqa: BLE001
+        logger.exception("Cyber Learning Streak failed to render")
     render_cyberguide()
 
 
