@@ -17,6 +17,7 @@ def render() -> None:
         {"Action": "VirusTotal lookup (button)", "Sent to third parties": "A hash, or an encoded form of the URL, to VirusTotal"},
         {"Action": "VirusTotal new analysis (button + confirmation box)", "Sent to third parties": "The URL text, or the uploaded file itself, to VirusTotal, which shares it with its security community"},
         {"Action": "CyberGuide AI / AI explanation", "Sent to third parties": "Your message (secret-like text removed), recent chat, documentation excerpts, or a hostname plus finding titles, to OpenRouter"},
+        {"Action": "Cyber Learning Streak", "Sent to third parties": "Nothing. Only active dates are kept, in your own browser (localStorage); the app reads them during your visit to calculate the streak"},
         {"Action": "CyberShield Companion message", "Sent to third parties": "Your message (secret-like text removed) and up to the last 10 answered turns, to OpenRouter. Conversations stay in this browser session"},
         {"Action": "Uploaded files and QR images", "Sent to third parties": "QR images: never. Files: never, unless you confirm a VirusTotal upload of that file"},
     ])

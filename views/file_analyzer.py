@@ -11,6 +11,7 @@ from backend import file_report
 from backend import virustotal_client as vt
 from components import file_report_ui, vt_report
 from components.header import page_header
+from components.streak_ui import record_activity
 from config import MAX_UPLOAD_BYTES, MAX_UPLOAD_MB
 
 
@@ -118,6 +119,7 @@ def render() -> None:
                 st.session_state["hash_result"] = hash_stream(uploaded, MAX_UPLOAD_BYTES)
                 st.session_state["hash_cache_key"] = cache_key
                 st.session_state["hash_error"] = ""
+                record_activity("file_hash", token=cache_key)
             except FileTooLargeError as exc:
                 st.session_state["hash_result"] = None
                 st.session_state["hash_cache_key"] = cache_key

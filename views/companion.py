@@ -17,6 +17,7 @@ from components.cards import badge
 from components.compat import BUTTON_STRETCH
 from components.header import page_header
 from components.sidebar import go_to
+from components.streak_ui import record_activity
 from backend.security_utils import MAX_CHAT_INPUT_CHARS, clip_text
 from companion import prompt, service, state as cs
 from config import service_status
@@ -52,6 +53,8 @@ def _send(text: str) -> None:
             reply = service.generate_reply(text, earlier, ss[cs.LANGUAGE_KEY])
         cs.append_turn(ss, {"role": "assistant", "content": reply.text, "kind": reply.kind,
                             "notice": reply.notice, "pages": reply.pages})
+        if reply.kind == service.KIND_AI:
+            record_activity("companion")      # only a successful AI answer counts
     finally:
         ss[cs.BUSY_KEY] = False
 

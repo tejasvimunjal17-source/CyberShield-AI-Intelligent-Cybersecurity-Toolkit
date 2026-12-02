@@ -11,6 +11,7 @@ from backend.url_analyzer import analyze_url
 from components import url_report_ui, vt_report
 from components.cards import badge, finding_card
 from components.header import page_header
+from components.streak_ui import record_activity
 from config import get_openrouter_config
 
 TONE = {"No strong heuristic signals": "info", "Some suspicious signals": "warn",
@@ -132,6 +133,8 @@ def render() -> None:
                         placeholder="https://example.com/login")
     if st.button("Analyze URL", type="primary"):
         st.session_state["url_analysis"] = analyze_url(url)
+        if st.session_state["url_analysis"].valid:
+            record_activity("url_scan")
         st.session_state.pop("url_ai", None)
 
     analysis = st.session_state.get("url_analysis")

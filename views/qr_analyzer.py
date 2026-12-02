@@ -4,6 +4,7 @@ import streamlit as st
 
 from backend.url_analyzer import analyze_url
 from components.header import page_header
+from components.streak_ui import record_activity
 from config import MAX_UPLOAD_BYTES, MAX_UPLOAD_MB
 from views.url_scanner import render_analysis, render_vt_section
 from qr_tools.decoder import DecodeError, decode_image_bytes
@@ -39,6 +40,7 @@ def render() -> None:
         st.warning(result.message + " Try a sharper, well-lit, tightly cropped image.")
         return
 
+    record_activity("qr_analysis", token=(upload.name, upload.size, getattr(upload, "file_id", None)))
     st.subheader("Decoded content")
     st.code(result.text, language=None)
     st.caption(f"Type: {result.kind}. {KIND_NOTES[result.kind]}")
