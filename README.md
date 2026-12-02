@@ -4,7 +4,7 @@
 
 **Intelligent Security. Clear Insights. Safer Digital Experiences.**
 
-![Image Alt](https://github.com/tejasvimunjal17-source/LearnMate/blob/main/file_00000000c31882118d0b6727becb9e1e.png)!
+![Image Alt](https://github.com/tejasvimunjal17-source/CyberShield-AI-Intelligent-Cybersecurity-Toolkit/blob/main/assets/file_000000009e808208bcefc4549b894362.png)!
 
 An educational cybersecurity toolkit built with Python and Streamlit: inspect suspicious URLs, hash files, create and inspect QR codes, and learn the basics, with optional VirusTotal lookups and an AI guide (CyberGuide AI) powered by OpenRouter.
 
